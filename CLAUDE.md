@@ -17,6 +17,7 @@ Raw ADO.NET provider for Turso (libSQL) built directly against the Hrana v2 HTTP
 - `samples/Turso.Data.Demo/` - manual smoke test against a real Turso database
 - `docs/architecture-decisions.md` - ADR log (the "why" behind design choices)
 - `docs/tech-debt.md` - known debt log
+- `roadmap.md` - milestone plan (goal: ship as a reusable NuGet package)
 
 ## Commands
 - Build: `dotnet build src/Turso.Data/Turso.Data.csproj`
@@ -30,6 +31,7 @@ Raw ADO.NET provider for Turso (libSQL) built directly against the Hrana v2 HTTP
 - `TursoDataReader` is `public` (not `internal`) to match `SqliteDataReader`/`NpgsqlDataReader` convention, so callers can cast to it for provider-specific members
 - Decision rationale → `docs/architecture-decisions.md` (update when making a new architectural decision)
 - Known limitations/debt → `docs/tech-debt.md` (update when deliberately deferring something)
+- Milestone plan → `roadmap.md` (update when scope/sequencing changes)
 
 ## Code Conventions
 
@@ -41,10 +43,12 @@ Raw ADO.NET provider for Turso (libSQL) built directly against the Hrana v2 HTTP
 - File-scoped namespaces
 
 ### Patterns We DON'T Use (Never Suggest)
-- Connection pooling (fresh `HttpClient` per `Open()` — see tech-debt.md)
+- WebSocket transport (HTTP pipeline only — permanent, see `docs/architecture-decisions.md`)
+
+### Not Yet Implemented (planned, see `roadmap.md` Milestone 4)
+- Connection pooling (fresh `HttpClient` per `Open()`)
 - Retry/backoff for transient errors
-- WebSocket transport (HTTP pipeline only)
-- Named parameter binding (positional only — `ParameterName` is ignored)
+- Named parameter binding (positional only — `ParameterName` is currently ignored)
 
 ## Testing
 - No test project yet
