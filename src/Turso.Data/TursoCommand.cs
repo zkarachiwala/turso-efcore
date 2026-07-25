@@ -1,5 +1,6 @@
 using System.Data;
 using System.Data.Common;
+using System.Diagnostics.CodeAnalysis;
 using Turso.Data.Hrana;
 
 namespace Turso.Data;
@@ -7,8 +8,15 @@ namespace Turso.Data;
 public sealed class TursoCommand : DbCommand
 {
     private TursoConnection? _connection;
+    private string _commandText = string.Empty;
 
-    public override string CommandText { get; set; } = string.Empty;
+    [AllowNull]
+    public override string CommandText
+    {
+        get => _commandText;
+        set => _commandText = value ?? string.Empty;
+    }
+
     public override int CommandTimeout { get; set; } = 30;
     public override CommandType CommandType { get; set; } = CommandType.Text;
     public override bool DesignTimeVisible { get; set; }
