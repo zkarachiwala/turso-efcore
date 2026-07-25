@@ -8,21 +8,23 @@ Raw ADO.NET provider for Turso (libSQL) built directly against the Hrana v2 HTTP
 ## Tech Stack
 - .NET 10 (`net10.0`), C# `LangVersion=latest`
 - `System.Text.Json` (in-box, no package reference)
-- xUnit (once tests exist — none yet)
+- xUnit (`tests/Turso.Data.Tests/`)
 
 ## Project Structure
 - `src/Turso.Data/` - public ADO.NET surface (`TursoConnection`, `TursoCommand`, `TursoDataReader`, `TursoTransaction`, `TursoConnectionStringBuilder`, `TursoException`), one type per file
 - `src/Turso.Data/Parameters/` - `TursoParameter`, `TursoParameterCollection`
 - `src/Turso.Data/Hrana/` - internal Hrana v2 wire protocol: `HranaPipelineClient` (transport) + request/response DTOs
 - `samples/Turso.Data.Demo/` - manual smoke test against a real Turso database
+- `tests/Turso.Data.Tests/` - xUnit test project (empty scaffold — no tests written yet)
 - `docs/architecture-decisions.md` - ADR log (the "why" behind design choices)
 - `docs/tech-debt.md` - known debt log
 - `roadmap.md` - milestone plan (goal: ship as a reusable NuGet package)
 
 ## Commands
 - Build: `dotnet build src/Turso.Data/Turso.Data.csproj`
+- Test: `dotnet test tests/Turso.Data.Tests/Turso.Data.Tests.csproj`
 - Smoke test: `cd samples/Turso.Data.Demo && TURSO_URL="libsql://..." TURSO_TOKEN="..." dotnet run`
-- No `.sln`, no test project yet
+- No `.sln` yet
 
 ## Architecture Rules
 - `TursoConnection` owns one `HranaPipelineClient` per open connection; `Open()` only parses the connection string — no round trip until a command runs
@@ -51,8 +53,8 @@ Raw ADO.NET provider for Turso (libSQL) built directly against the Hrana v2 HTTP
 - Named parameter binding (positional only — `ParameterName` is currently ignored)
 
 ## Testing
-- No test project yet
-- When added: xUnit, validate against a live Turso database first — Milestone 1 was written from the protocol spec alone with unverified edge cases (nulls, blobs, large integers, error shapes)
+- xUnit project exists (`tests/Turso.Data.Tests/`) but has no tests written yet
+- Validate against a live Turso database before trusting new tests here — Milestone 1 was written from the protocol spec alone with unverified edge cases (nulls, blobs, large integers, error shapes)
 
 ## Domain Terms
 - Baton - server-side session/stream continuation token returned by each `/v2/pipeline` response
