@@ -26,16 +26,18 @@ Both projects target `net10.0` (minimum supported).
 
 ## Architecture
 
-`src/Turso.Data/` implements standard `System.Data.Common` classes:
+`src/Turso.Data/` implements standard `System.Data.Common` classes. Public
+ADO.NET surface types live at the project root, one type per file; the
+`Parameters/` and `Hrana/` subfolders hold grouped/internal concerns:
 
 - `TursoConnection` — owns a `HranaPipelineClient` per open connection; `Open()` only parses the connection string, no round trip until a command runs.
 - `TursoCommand` — one Hrana `execute` request per `CommandText`+params. `Cancel()` is a no-op (no server-side cancellation; use the `CancellationToken` on async execute methods instead).
 - `TursoDataReader` — wraps a fully materialized `StmtResult` (not streamed).
 - `TursoTransaction` — `BEGIN`/`COMMIT`/`ROLLBACK` as plain SQL over the same stream; `BeginDbTransaction` accepts and discards the caller's requested `IsolationLevel` (SQLite has none beyond default deferred). Disposing without commit/rollback auto-rolls-back.
-- `TursoParameterCollection` — **positional only**: `ToPositionalValues()` sends values in add-order and ignores `ParameterName` entirely, even though the Hrana wire format (`HranaModels.cs`) supports `named_args`. Don't assume name-based binding works.
 - `TursoConnectionStringBuilder.Parse(...)` — accepts `Data Source=...;Auth Token=...` or a bare `libsql://...?authToken=...` URL.
+- `Parameters/TursoParameterCollection` — **positional only**: `ToPositionalValues()` sends values in add-order and ignores `ParameterName` entirely, even though the Hrana wire format supports `named_args`. Don't assume name-based binding works.
 - `Hrana/HranaPipelineClient` (internal) — the transport. Owns `HttpClient`, Bearer auth, and the **baton** (session token threaded from each `/v2/pipeline` response into the next request). Applies server-issued `base_url` redirects for sticky sessions.
-- `Hrana/HranaModels.cs` — JSON wire types for `/v2/pipeline`.
+- `Hrana/HranaRequestModels.cs` / `HranaResponseModels.cs` / `HranaValue.cs` — JSON wire types for `/v2/pipeline`, split by request/response side; `HranaValue` is the one type with real logic (`From`/`ToClrValue` CLR conversion).
 
 Deliberate current limitations — don't "fix" incidentally, they're scoped milestones:
 - No connection pooling (fresh `HttpClient` per `Open()`)

@@ -1,17 +1,9 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
-    <TargetFramework>net10.0</TargetFramework>
-    <Nullable>enable</Nullable>
-    <ImplicitUsings>enable</ImplicitUsings>
-    <LangVersion>latest</LangVersion>
     <RootNamespace>Turso.Data</RootNamespace>
     <PackageId>Turso.Data</PackageId>
     <Description>A raw ADO.NET provider for Turso (libSQL), built directly against the Hrana v2 HTTP pipeline protocol. No dependency on any third-party libSQL client.</Description>
   </PropertyGroup>
-
-  <ItemGroup>
-    <PackageReference Include="System.Text.Json" Version="8.0.5" />
-  </ItemGroup>
 
 </Project>
