@@ -1,0 +1,11 @@
+<Solution>
+  <Folder Name="/samples/">
+    <Project Path="samples/Turso.Data.Demo/Turso.Data.Demo.csproj" />
+  </Folder>
+  <Folder Name="/src/">
+    <Project Path="src/Turso.Data/Turso.Data.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Turso.Data.Tests/Turso.Data.Tests.csproj" />
+  </Folder>
+</Solution>

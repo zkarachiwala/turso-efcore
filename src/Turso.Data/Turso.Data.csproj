@@ -4,6 +4,7 @@
     <RootNamespace>Turso.Data</RootNamespace>
     <PackageId>Turso.Data</PackageId>
     <Description>A raw ADO.NET provider for Turso (libSQL), built directly against the Hrana v2 HTTP pipeline protocol. No dependency on any third-party libSQL client.</Description>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
   </PropertyGroup>
 
 </Project>

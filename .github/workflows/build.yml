@@ -1,0 +1,28 @@
+name: Build & Test
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: global.json
+
+      - name: Restore
+        run: dotnet restore Turso.Data.slnx
+
+      - name: Format check
+        run: dotnet format Turso.Data.slnx --verify-no-changes
+
+      - name: Build
+        run: dotnet build Turso.Data.slnx --no-restore --configuration Release
+
+      - name: Test
+        run: dotnet test Turso.Data.slnx --no-build --configuration Release

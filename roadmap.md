@@ -11,16 +11,28 @@ consuming app.
 - Repo layout: `src/Turso.Data/` (with `Parameters/`, `Hrana/` subfolders),
   `samples/Turso.Data.Demo/`
 - Shared build config: root `Directory.Build.props` (target framework,
-  nullable, langversion), root `.gitignore`
+  nullable, langversion, `TreatWarningsAsErrors`), root `Directory.Packages.props`
+  (central NuGet package version management), root `.gitignore`,
+  `.gitattributes` (line-ending normalization), root `.editorconfig`
 - Target framework decision: `net10.0` minimum
+- SDK pinning: `global.json` (`10.0.110`, `rollForward: latestFeature`)
+- Solution file: `Turso.Data.slnx` (the new XML solution format, replacing
+  classic `.sln`), referencing all three projects
 - Test framework: xUnit test project scaffolded (`tests/Turso.Data.Tests/`),
   wired into the build — so every milestone from here on adds its own tests
   as it goes, rather than deferring all testing to one later milestone
+- CI: `.github/workflows/build.yml` — restore, `dotnet format --verify-no-changes`,
+  build, test on every push/PR (basic gate; Milestone 5 expands this into
+  full coverage)
+- `LICENSE` — MIT, referenced from `Turso.Data.csproj` via
+  `PackageLicenseExpression`
 - Documentation scaffolding: `CLAUDE.md`, `docs/architecture-decisions.md`,
-  `docs/tech-debt.md`, `roadmap.md`
-- **Done when:** repo builds cleanly with no ad-hoc per-project config
-  duplication, an (even empty) test project builds and runs, and
-  contributor-facing docs exist before feature work starts
+  `docs/tech-debt.md`, `roadmap.md`; `README.md` points to these instead of
+  duplicating status
+- **Done when:** repo builds cleanly with zero warnings and no ad-hoc
+  per-project config duplication, an (even empty) test project builds and
+  runs, CI is green, and contributor-facing docs exist before feature work
+  starts
 
 ## Milestone 1 — Bare connection layer ✅ scaffolded, compiles
 

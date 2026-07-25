@@ -16,15 +16,22 @@ Raw ADO.NET provider for Turso (libSQL) built directly against the Hrana v2 HTTP
 - `src/Turso.Data/Hrana/` - internal Hrana v2 wire protocol: `HranaPipelineClient` (transport) + request/response DTOs
 - `samples/Turso.Data.Demo/` - manual smoke test against a real Turso database
 - `tests/Turso.Data.Tests/` - xUnit test project (empty scaffold — no tests written yet)
+- `Turso.Data.slnx` - solution file (XML format, replaces classic `.sln`), references all 3 projects
+- `global.json` - pins the .NET SDK version
+- `Directory.Packages.props` - central NuGet package version management; add new packages here, not with an inline `Version=` in a `.csproj`
+- `.editorconfig` - style/formatting rules enforced by `dotnet format` (checked in CI), not documented here
+- `.gitattributes` - line-ending normalization (`eol=lf`)
+- `.github/workflows/build.yml` - CI: format check + build + test on push/PR
+- `LICENSE` - MIT
 - `docs/architecture-decisions.md` - ADR log (the "why" behind design choices)
 - `docs/tech-debt.md` - known debt log
 - `roadmap.md` - milestone plan (goal: ship as a reusable NuGet package)
 
 ## Commands
-- Build: `dotnet build src/Turso.Data/Turso.Data.csproj`
-- Test: `dotnet test tests/Turso.Data.Tests/Turso.Data.Tests.csproj`
+- Build: `dotnet build Turso.Data.slnx`
+- Test: `dotnet test Turso.Data.slnx`
+- Format check: `dotnet format Turso.Data.slnx --verify-no-changes` (must pass — CI enforces this)
 - Smoke test: `cd samples/Turso.Data.Demo && TURSO_URL="libsql://..." TURSO_TOKEN="..." dotnet run`
-- No `.sln` yet
 
 ## Architecture Rules
 - `TursoConnection` owns one `HranaPipelineClient` per open connection; `Open()` only parses the connection string — no round trip until a command runs
@@ -43,6 +50,8 @@ Raw ADO.NET provider for Turso (libSQL) built directly against the Hrana v2 HTTP
 - `sealed` classes for the public ADO.NET surface
 - Async methods hold the real logic; sync methods wrap with `.GetAwaiter().GetResult()`
 - File-scoped namespaces
+- `[AllowNull]` on override setters whose base member's nullability annotation requires it (e.g. `ConnectionString`, `CommandText`, `ParameterName`) — coalesce `null` to `string.Empty` in the setter, don't just suppress the warning
+- `TreatWarningsAsErrors` is on — a build with any warning fails; fix it, don't suppress it
 
 ### Patterns We DON'T Use (Never Suggest)
 - WebSocket transport (HTTP pipeline only — permanent, see `docs/architecture-decisions.md`)
