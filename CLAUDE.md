@@ -3,7 +3,7 @@
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
 ## Overview
-Raw ADO.NET provider for Turso (libSQL) built directly against the Hrana v2 HTTP pipeline protocol. Milestone 1 (connection layer) only — no EF Core integration yet, unverified against a live Turso database.
+Raw ADO.NET provider for Turso (libSQL) built directly against the Hrana v2 HTTP pipeline protocol. Current status/milestone → `roadmap.md`.
 
 ## Tech Stack
 - .NET 10 (`net10.0`), C# `LangVersion=latest`
@@ -56,14 +56,11 @@ Raw ADO.NET provider for Turso (libSQL) built directly against the Hrana v2 HTTP
 ### Patterns We DON'T Use (Never Suggest)
 - WebSocket transport (HTTP pipeline only — permanent, see `docs/architecture-decisions.md`)
 
-### Not Yet Implemented (planned, see `roadmap.md` Milestone 4)
-- Connection pooling (fresh `HttpClient` per `Open()`)
-- Retry/backoff for transient errors
-- Named parameter binding (positional only — `ParameterName` is currently ignored)
+Not-yet-implemented items and known debt → `docs/tech-debt.md` (don't restate the list here; it will drift)
 
 ## Testing
 - xUnit project exists (`tests/Turso.Data.Tests/`) but has no tests written yet
-- Validate against a live Turso database before trusting new tests here — Milestone 1 was written from the protocol spec alone with unverified edge cases (nulls, blobs, large integers, error shapes)
+- Validate against a live Turso database before trusting new tests here — see `docs/tech-debt.md` for why
 
 ## Domain Terms
 - Baton - server-side session/stream continuation token returned by each `/v2/pipeline` response
