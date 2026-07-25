@@ -9,44 +9,44 @@ namespace Turso.Data.Hrana;
 // server from this environment (no outbound network access to turso.io here).
 // Treat field names/shapes as "best effort from docs" until exercised for real.
 
-internal sealed class PipelineRequest
+internal sealed record PipelineRequest
 {
     [JsonPropertyName("baton")]
-    public string? Baton { get; set; }
+    public string? Baton { get; init; }
 
     [JsonPropertyName("requests")]
-    public List<StreamRequest> Requests { get; set; } = new();
+    public List<StreamRequest> Requests { get; init; } = new();
 }
 
-internal sealed class StreamRequest
+internal sealed record StreamRequest
 {
     [JsonPropertyName("type")]
-    public string Type { get; set; } = "execute"; // "execute" | "close"
+    public string Type { get; init; } = "execute"; // "execute" | "close"
 
     [JsonPropertyName("stmt")]
-    public HranaStmt? Stmt { get; set; }
+    public HranaStmt? Stmt { get; init; }
 }
 
-internal sealed class HranaStmt
+internal sealed record HranaStmt
 {
     [JsonPropertyName("sql")]
-    public string Sql { get; set; } = string.Empty;
+    public string Sql { get; init; } = string.Empty;
 
     [JsonPropertyName("args")]
-    public List<HranaValue>? Args { get; set; }
+    public List<HranaValue>? Args { get; init; }
 
     [JsonPropertyName("named_args")]
-    public List<HranaNamedArg>? NamedArgs { get; set; }
+    public List<HranaNamedArg>? NamedArgs { get; init; }
 
     [JsonPropertyName("want_rows")]
-    public bool WantRows { get; set; } = true;
+    public bool WantRows { get; init; } = true;
 }
 
-internal sealed class HranaNamedArg
+internal sealed record HranaNamedArg
 {
     [JsonPropertyName("name")]
-    public string Name { get; set; } = string.Empty;
+    public string Name { get; init; } = string.Empty;
 
     [JsonPropertyName("value")]
-    public HranaValue Value { get; set; } = HranaValue.Null;
+    public HranaValue Value { get; init; } = HranaValue.Null;
 }

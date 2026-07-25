@@ -37,7 +37,9 @@ ADO.NET surface types live at the project root, one type per file; the
 - `TursoConnectionStringBuilder.Parse(...)` — accepts `Data Source=...;Auth Token=...` or a bare `libsql://...?authToken=...` URL.
 - `Parameters/TursoParameterCollection` — **positional only**: `ToPositionalValues()` sends values in add-order and ignores `ParameterName` entirely, even though the Hrana wire format supports `named_args`. Don't assume name-based binding works.
 - `Hrana/HranaPipelineClient` (internal) — the transport. Owns `HttpClient`, Bearer auth, and the **baton** (session token threaded from each `/v2/pipeline` response into the next request). Applies server-issued `base_url` redirects for sticky sessions.
-- `Hrana/HranaRequestModels.cs` / `HranaResponseModels.cs` / `HranaValue.cs` — JSON wire types for `/v2/pipeline`, split by request/response side; `HranaValue` is the one type with real logic (`From`/`ToClrValue` CLR conversion).
+- `Hrana/HranaRequestModels.cs` / `HranaResponseModels.cs` / `HranaValue.cs` — JSON wire types for `/v2/pipeline`, split by request/response side, implemented as `record` types with `init` properties (immutable after deserialization/construction). `HranaValue` is the one type with real logic (`From`/`ToClrValue` CLR conversion).
+
+`TursoDataReader` is `public` (not `internal`) to match the convention of other ADO.NET providers (`SqliteDataReader`, `NpgsqlDataReader`), so callers can access provider-specific members via a cast; its constructor stays `internal` since it takes an internal `StmtResult`.
 
 Deliberate current limitations — don't "fix" incidentally, they're scoped milestones:
 - No connection pooling (fresh `HttpClient` per `Open()`)

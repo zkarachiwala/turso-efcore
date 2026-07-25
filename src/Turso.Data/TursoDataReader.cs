@@ -12,7 +12,7 @@ namespace Turso.Data;
 /// from the network. Fine for typical time-tracking-sized queries; revisit if
 /// a query ever needs to stream millions of rows.
 /// </summary>
-internal sealed class TursoDataReader : DbDataReader
+public sealed class TursoDataReader : DbDataReader
 {
     private readonly StmtResult _result;
     private int _rowIndex = -1;

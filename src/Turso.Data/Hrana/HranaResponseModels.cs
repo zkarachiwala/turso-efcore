@@ -9,68 +9,68 @@ namespace Turso.Data.Hrana;
 // server from this environment (no outbound network access to turso.io here).
 // Treat field names/shapes as "best effort from docs" until exercised for real.
 
-internal sealed class PipelineResponse
+internal sealed record PipelineResponse
 {
     [JsonPropertyName("baton")]
-    public string? Baton { get; set; }
+    public string? Baton { get; init; }
 
     [JsonPropertyName("base_url")]
-    public string? BaseUrl { get; set; }
+    public string? BaseUrl { get; init; }
 
     [JsonPropertyName("results")]
-    public List<StreamResult> Results { get; set; } = new();
+    public List<StreamResult> Results { get; init; } = new();
 }
 
-internal sealed class StreamResult
+internal sealed record StreamResult
 {
     [JsonPropertyName("type")]
-    public string Type { get; set; } = "ok"; // "ok" | "error" | "none"
+    public string Type { get; init; } = "ok"; // "ok" | "error" | "none"
 
     [JsonPropertyName("response")]
-    public StreamResponse? Response { get; set; }
+    public StreamResponse? Response { get; init; }
 
     [JsonPropertyName("error")]
-    public HranaError? Error { get; set; }
+    public HranaError? Error { get; init; }
 }
 
-internal sealed class HranaError
+internal sealed record HranaError
 {
     [JsonPropertyName("message")]
-    public string Message { get; set; } = string.Empty;
+    public string Message { get; init; } = string.Empty;
 
     [JsonPropertyName("code")]
-    public string? Code { get; set; }
+    public string? Code { get; init; }
 }
 
-internal sealed class StreamResponse
+internal sealed record StreamResponse
 {
     [JsonPropertyName("type")]
-    public string Type { get; set; } = "execute";
+    public string Type { get; init; } = "execute";
 
     [JsonPropertyName("result")]
-    public StmtResult? Result { get; set; }
+    public StmtResult? Result { get; init; }
 }
 
-internal sealed class StmtResult
+internal sealed record StmtResult
 {
     [JsonPropertyName("cols")]
-    public List<HranaColumn> Cols { get; set; } = new();
+    public List<HranaColumn> Cols { get; init; } = new();
 
     [JsonPropertyName("rows")]
-    public List<List<HranaValue>> Rows { get; set; } = new();
+    public List<List<HranaValue>> Rows { get; init; } = new();
 
     [JsonPropertyName("affected_row_count")]
-    public long AffectedRowCount { get; set; }
+    public long AffectedRowCount { get; init; }
 
     [JsonPropertyName("last_insert_rowid")]
-    public string? LastInsertRowId { get; set; }
+    public string? LastInsertRowId { get; init; }
 }
 
-internal sealed class HranaColumn
+internal sealed record HranaColumn
 {
     [JsonPropertyName("name")]
-    public string? Name { get; set; }
+    public string? Name { get; init; }
 
     [JsonPropertyName("decltype")]
-    public string? DeclType { get; set; }
+    public string? DeclType { get; init; }
 }

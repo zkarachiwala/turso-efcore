@@ -5,16 +5,16 @@ namespace Turso.Data.Hrana;
 // Tagged-union value type: {"type":"null"} | {"type":"integer","value":"123"}
 // | {"type":"float","value":1.5} | {"type":"text","value":"..."}
 // | {"type":"blob","base64":"..."}
-internal sealed class HranaValue
+internal sealed record HranaValue
 {
     [JsonPropertyName("type")]
-    public string Type { get; set; } = "null";
+    public string Type { get; init; } = "null";
 
     [JsonPropertyName("value")]
-    public string? Value { get; set; }
+    public string? Value { get; init; }
 
     [JsonPropertyName("base64")]
-    public string? Base64 { get; set; }
+    public string? Base64 { get; init; }
 
     public static readonly HranaValue Null = new() { Type = "null" };
 
