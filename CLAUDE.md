@@ -1,49 +1,56 @@
-# CLAUDE.md
+# CLAUDE.md - Turso.Data
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
-## What this is
+## Overview
+Raw ADO.NET provider for Turso (libSQL) built directly against the Hrana v2 HTTP pipeline protocol. Milestone 1 (connection layer) only — no EF Core integration yet, unverified against a live Turso database.
 
-Raw ADO.NET provider for Turso (libSQL), built directly against the Hrana v2
-HTTP pipeline protocol — no third-party libSQL client dependency.
+## Tech Stack
+- .NET 10 (`net10.0`), C# `LangVersion=latest`
+- `System.Text.Json` (in-box, no package reference)
+- xUnit (once tests exist — none yet)
 
-Status: Milestone 1 (connection layer) only, unverified against a live Turso
-DB. No EF Core integration yet.
+## Project Structure
+- `src/Turso.Data/` - public ADO.NET surface (`TursoConnection`, `TursoCommand`, `TursoDataReader`, `TursoTransaction`, `TursoConnectionStringBuilder`, `TursoException`), one type per file
+- `src/Turso.Data/Parameters/` - `TursoParameter`, `TursoParameterCollection`
+- `src/Turso.Data/Hrana/` - internal Hrana v2 wire protocol: `HranaPipelineClient` (transport) + request/response DTOs
+- `samples/Turso.Data.Demo/` - manual smoke test against a real Turso database
+- `docs/architecture-decisions.md` - ADR log (the "why" behind design choices)
+- `docs/tech-debt.md` - known debt log
 
 ## Commands
+- Build: `dotnet build src/Turso.Data/Turso.Data.csproj`
+- Smoke test: `cd samples/Turso.Data.Demo && TURSO_URL="libsql://..." TURSO_TOKEN="..." dotnet run`
+- No `.sln`, no test project yet
 
-No `.sln`, no test project yet.
+## Architecture Rules
+- `TursoConnection` owns one `HranaPipelineClient` per open connection; `Open()` only parses the connection string — no round trip until a command runs
+- All Hrana communication goes through `HranaPipelineClient` (baton/session tracking, sticky `base_url` redirects) — don't bypass it
+- Transactions are `BEGIN`/`COMMIT`/`ROLLBACK` sent as plain SQL over the same baton-tracked stream
+- `TursoDataReader` is `public` (not `internal`) to match `SqliteDataReader`/`NpgsqlDataReader` convention, so callers can cast to it for provider-specific members
+- Decision rationale → `docs/architecture-decisions.md` (update when making a new architectural decision)
+- Known limitations/debt → `docs/tech-debt.md` (update when deliberately deferring something)
 
-```bash
-dotnet build src/Turso.Data/Turso.Data.csproj
+## Code Conventions
 
-# Manual smoke test against a real Turso DB (needs network + a real database)
-cd samples/Turso.Data.Demo
-TURSO_URL="libsql://your-db-your-org.turso.io" TURSO_TOKEN="..." dotnet run
-```
+### Patterns We Use
+- One type per file
+- `record` + `init` for wire DTOs (immutable after construction)
+- `sealed` classes for the public ADO.NET surface
+- Async methods hold the real logic; sync methods wrap with `.GetAwaiter().GetResult()`
+- File-scoped namespaces
 
-Both projects target `net10.0` (minimum supported).
+### Patterns We DON'T Use (Never Suggest)
+- Connection pooling (fresh `HttpClient` per `Open()` — see tech-debt.md)
+- Retry/backoff for transient errors
+- WebSocket transport (HTTP pipeline only)
+- Named parameter binding (positional only — `ParameterName` is ignored)
 
-## Architecture
+## Testing
+- No test project yet
+- When added: xUnit, validate against a live Turso database first — Milestone 1 was written from the protocol spec alone with unverified edge cases (nulls, blobs, large integers, error shapes)
 
-`src/Turso.Data/` implements standard `System.Data.Common` classes. Public
-ADO.NET surface types live at the project root, one type per file; the
-`Parameters/` and `Hrana/` subfolders hold grouped/internal concerns:
-
-- `TursoConnection` — owns a `HranaPipelineClient` per open connection; `Open()` only parses the connection string, no round trip until a command runs.
-- `TursoCommand` — one Hrana `execute` request per `CommandText`+params. `Cancel()` is a no-op (no server-side cancellation; use the `CancellationToken` on async execute methods instead).
-- `TursoDataReader` — wraps a fully materialized `StmtResult` (not streamed).
-- `TursoTransaction` — `BEGIN`/`COMMIT`/`ROLLBACK` as plain SQL over the same stream; `BeginDbTransaction` accepts and discards the caller's requested `IsolationLevel` (SQLite has none beyond default deferred). Disposing without commit/rollback auto-rolls-back.
-- `TursoConnectionStringBuilder.Parse(...)` — accepts `Data Source=...;Auth Token=...` or a bare `libsql://...?authToken=...` URL.
-- `Parameters/TursoParameterCollection` — **positional only**: `ToPositionalValues()` sends values in add-order and ignores `ParameterName` entirely, even though the Hrana wire format supports `named_args`. Don't assume name-based binding works.
-- `Hrana/HranaPipelineClient` (internal) — the transport. Owns `HttpClient`, Bearer auth, and the **baton** (session token threaded from each `/v2/pipeline` response into the next request). Applies server-issued `base_url` redirects for sticky sessions.
-- `Hrana/HranaRequestModels.cs` / `HranaResponseModels.cs` / `HranaValue.cs` — JSON wire types for `/v2/pipeline`, split by request/response side, implemented as `record` types with `init` properties (immutable after deserialization/construction). `HranaValue` is the one type with real logic (`From`/`ToClrValue` CLR conversion).
-
-`TursoDataReader` is `public` (not `internal`) to match the convention of other ADO.NET providers (`SqliteDataReader`, `NpgsqlDataReader`), so callers can access provider-specific members via a cast; its constructor stays `internal` since it takes an internal `StmtResult`.
-
-Deliberate current limitations — don't "fix" incidentally, they're scoped milestones:
-- No connection pooling (fresh `HttpClient` per `Open()`)
-- No retry/backoff
-- HTTP pipeline only, no WebSocket transport
-
-Pattern to follow: async methods hold the real logic; sync methods wrap them with `.GetAwaiter().GetResult()`.
+## Domain Terms
+- Baton - server-side session/stream continuation token returned by each `/v2/pipeline` response
+- Pipeline - the `/v2/pipeline` HTTP endpoint (Hrana v2 transport)
+- Stmt / Stream - Hrana's statement and stream request/response concepts
