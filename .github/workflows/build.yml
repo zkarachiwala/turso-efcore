@@ -10,19 +10,35 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: dorny/paths-filter@v3
+        id: filter
+        with:
+          filters: |
+            code:
+              - '**'
+              - '!**.md'
+              - '!docs/**'
 
       - uses: actions/setup-dotnet@v4
+        if: steps.filter.outputs.code == 'true'
         with:
           global-json-file: global.json
 
       - name: Restore
+        if: steps.filter.outputs.code == 'true'
         run: dotnet restore Turso.Data.slnx
 
       - name: Format check
+        if: steps.filter.outputs.code == 'true'
         run: dotnet format Turso.Data.slnx --verify-no-changes
 
       - name: Build
+        if: steps.filter.outputs.code == 'true'
         run: dotnet build Turso.Data.slnx --no-restore --configuration Release
 
       - name: Test
+        if: steps.filter.outputs.code == 'true'
         run: dotnet test Turso.Data.slnx --no-build --configuration Release
