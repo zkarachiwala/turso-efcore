@@ -60,6 +60,8 @@ internal sealed class HranaPipelineClient : IAsyncDisposable
 
         if (!response.IsSuccessStatusCode)
         {
+            // Confirmed against a live server: an invalid/expired auth token returns
+            // HTTP 400 (not 401), body {"error":"JWT error: ..."}.
             var body = await response.Content.ReadAsStringAsync(cancellationToken).ConfigureAwait(false);
             throw new TursoException(
                 $"Turso pipeline request failed with HTTP {(int)response.StatusCode}: {body}");
@@ -82,6 +84,8 @@ internal sealed class HranaPipelineClient : IAsyncDisposable
 
         if (result.Type == "error")
         {
+            // Confirmed against a live server: bad SQL -> "SQL_PARSE_ERROR",
+            // UNIQUE constraint violation -> "SQLITE_CONSTRAINT".
             var err = result.Error;
             throw new TursoException($"Turso query error: {err?.Message ?? "unknown error"}", err?.Code);
         }
