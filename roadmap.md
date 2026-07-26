@@ -34,7 +34,7 @@ consuming app.
   runs, CI is green, and contributor-facing docs exist before feature work
   starts
 
-## Milestone 1 — Bare connection layer ✅ scaffolded, compiles
+## Milestone 1 — Bare connection layer 🔶 in progress (scaffolded, compiles)
 
 - `TursoConnection`, `TursoCommand`, `TursoDataReader`, `TursoTransaction`
   implemented over Hrana HTTP (`/v2/pipeline`)
