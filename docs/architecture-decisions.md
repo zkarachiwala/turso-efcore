@@ -1,5 +1,11 @@
 # Architecture Decisions
 
+| # | Title | Status |
+|---|---|---|
+| 1 | No third-party libSQL client dependency | Accepted |
+| 2 | HTTP pipeline transport only, no WebSocket | Accepted |
+| 3 | Datetime handling is declared-type-driven, TEXT ISO-8601 only for now | Accepted |
+
 ## ADR-1: No third-party libSQL client dependency
 **Decision:** Build directly against the published Hrana v2 HTTP pipeline spec instead of using a community libSQL client.
 **Context:** No official Turso/libSQL client exists for .NET. Community options (`libsql-client-dotnet`, `Nelknet.LibSQL`, `bunny-libsql-client`) are small, single-maintainer, or explicitly WIP.

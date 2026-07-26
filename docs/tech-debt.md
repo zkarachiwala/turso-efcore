@@ -1,8 +1,14 @@
 # Tech Debt
 
-- **No connection pooling** — each `TursoConnection.Open()` creates a fresh `HttpClient`/stream via `new HttpClient()`. Fine for initial testing; will not scale under load — this is the well-documented .NET anti-pattern of creating an `HttpClient` per request/connection instead of sharing one via `IHttpClientFactory`, which exhausts sockets under load. Fix: switch `HranaPipelineClient` to accept an `HttpClient`/`IHttpClientFactory` rather than constructing its own.
-- **No retry/backoff** for transient network errors.
-- **Unverified against a live Turso database** — written directly against the published Hrana spec with no outbound network access to `*.turso.io` during development. Field names, error shapes, and edge cases (nulls, blobs, large integers) need real verification.
-- **`TursoDataReader` never consults `HranaColumn.DeclType`** — `GetValue`/`GetFieldType`/`GetDateTime` only look at the wire-level storage class (`HranaValue.Type`: integer/float/text/blob/null), never the column's declared type. This matters specifically for datetimes (see ADR-3): without consulting `DeclType`, there's no way to distinguish an intentional REAL/INTEGER-encoded date from an ordinary number.
-- **No EF Core integration** — no `UseTurso()`, `DbContextOptionsBuilder` extension, type mapping, or migrations SQL generator. Milestone 2+.
-- **Positional parameters only** — `TursoParameterCollection.ToPositionalValues()` ignores `ParameterName`, even though the Hrana wire format supports `named_args`.
+Register of known limitations and deferred work. `Milestone` is where it's
+scheduled to be resolved; `Unscheduled` means it has no home yet and needs
+one — treat that as a gap to close, not a stable state.
+
+| Item | Description | Fix | Milestone |
+|---|---|---|---|
+| No connection pooling | Each `TursoConnection.Open()` creates a fresh `HttpClient`/stream via `new HttpClient()` — the well-documented .NET anti-pattern of one `HttpClient` per connection instead of a shared one, which exhausts sockets under load. | Switch `HranaPipelineClient` to accept an `HttpClient`/`IHttpClientFactory` rather than constructing its own. | Milestone 4 |
+| No retry/backoff | No handling for transient network errors on Hrana requests. | Add a retry/backoff policy around `HranaPipelineClient` requests. | Milestone 4 |
+| Unverified against a live Turso database | Written directly against the published Hrana spec with no outbound network access to `*.turso.io` during development. Field names, error shapes, and edge cases (nulls, blobs, large integers) need real verification. | Run `samples/Turso.Data.Demo` against a real Turso database; verify each edge case. | Milestone 1 |
+| `TursoDataReader` never consults `HranaColumn.DeclType` | `GetValue`/`GetFieldType`/`GetDateTime` only look at the wire-level storage class (`HranaValue.Type`), never the column's declared type — see ADR-3. Without it, there's no way to distinguish an intentional REAL/INTEGER-encoded date from an ordinary number. | Gate datetime interpretation on `DeclType`, per ADR-3. | Unscheduled |
+| No EF Core integration | No `UseTurso()`, `DbContextOptionsBuilder` extension, type mapping, or migrations SQL generator. | Build the EF Core provider. | Milestone 2 |
+| Positional parameters only | `TursoParameterCollection.ToPositionalValues()` ignores `ParameterName`, even though the Hrana wire format supports `named_args`. | Support `named_args` and named parameter binding. | Milestone 4 |
