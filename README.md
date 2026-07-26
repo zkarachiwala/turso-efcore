@@ -10,8 +10,12 @@ commit in over a year, so this project builds the connectivity directly
 rather than depending on it.
 
 This implements .NET database connectivity to Turso directly against
-the [Hrana v2 HTTP pipeline protocol](https://docs.turso.tech/sdk/http/reference),
-with **no dependency on any third-party libSQL client library** — see
+the Hrana v2 HTTP pipeline protocol — [Turso's `/v2/pipeline` API
+reference](https://docs.turso.tech/sdk/http/reference) for the practical
+request/response shape (it doesn't use the name "Hrana"), and [libSQL's own
+spec](https://github.com/tursodatabase/libsql/blob/main/docs/HTTP_V2_SPEC.md)
+("Hrana over HTTP") for where that name actually comes from — with **no
+dependency on any third-party libSQL client library** — see
 [`docs/architecture-decisions.md`](docs/architecture-decisions.md) for why.
 
 Current status, milestone plan, and known limitations are tracked in
