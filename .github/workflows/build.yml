@@ -41,4 +41,7 @@ jobs:
 
       - name: Test
         if: steps.filter.outputs.code == 'true'
+        env:
+          TURSO_URL: ${{ secrets.TURSO_URL }}
+          TURSO_TOKEN: ${{ secrets.TURSO_TOKEN }}
         run: dotnet test Turso.Data.slnx --no-build --configuration Release
