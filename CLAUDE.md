@@ -42,6 +42,7 @@ Raw ADO.NET provider for Turso (libSQL) built directly against the Hrana v2 HTTP
 - Decision rationale → `docs/architecture-decisions.md` (update when making a new architectural decision)
 - Known limitations/debt → `docs/tech-debt.md` (update when deliberately deferring something)
 - Milestone plan → `roadmap.md` (update when scope/sequencing changes). Status markers: `✅ done` only when that milestone's own "Done when" criterion is actually met and verified (not just "code exists/compiles") — `🔶 in progress` for partial work, `⬜ not started` otherwise. Never upgrade a marker without checking the criterion first.
+- Surprising server/protocol behavior confirmed via live-DB testing (not a design choice, not accepted debt — e.g. an error condition returning a different HTTP status than expected) → a short comment at the exact code location exhibiting it, not a separate doc. Keeps it where a future reader will actually see it and avoids yet another doc drifting out of sync.
 
 ## Code Conventions
 
@@ -56,6 +57,11 @@ Raw ADO.NET provider for Turso (libSQL) built directly against the Hrana v2 HTTP
 
 ### Patterns We DON'T Use (Never Suggest)
 - WebSocket transport (HTTP pipeline only — permanent, see `docs/architecture-decisions.md`)
+
+### Comments
+- Explain non-obvious *why*, not *what* — a hidden constraint, a workaround, behavior that would surprise a reader (e.g. the confirmed error-shape notes in `HranaPipelineClient.cs`)
+- Don't restate what well-named code already shows
+- Default to no comment; add one only when removing it would leave a future reader confused
 
 Not-yet-implemented items and known debt → `docs/tech-debt.md` (don't restate the list here; it will drift)
 

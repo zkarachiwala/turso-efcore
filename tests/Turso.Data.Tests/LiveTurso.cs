@@ -20,4 +20,11 @@ internal static class LiveTurso
         connection.Open();
         return connection;
     }
+
+    public static TursoConnection OpenConnectionWithInvalidToken()
+    {
+        var connection = new TursoConnection($"Data Source={Url};Auth Token=invalid-token");
+        connection.Open();
+        return connection;
+    }
 }
