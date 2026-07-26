@@ -40,7 +40,7 @@ Raw ADO.NET provider for Turso (libSQL) built directly against the Hrana v2 HTTP
 - `TursoDataReader` is `public` (not `internal`) to match `SqliteDataReader`/`NpgsqlDataReader` convention, so callers can cast to it for provider-specific members
 - Decision rationale → `docs/architecture-decisions.md` (update when making a new architectural decision)
 - Known limitations/debt → `docs/tech-debt.md` (update when deliberately deferring something)
-- Milestone plan → `roadmap.md` (update when scope/sequencing changes)
+- Milestone plan → `roadmap.md` (update when scope/sequencing changes). Status markers: `✅ done` only when that milestone's own "Done when" criterion is actually met and verified (not just "code exists/compiles") — `🔶 in progress` for partial work, `⬜ not started` otherwise. Never upgrade a marker without checking the criterion first.
 
 ## Code Conventions
 
