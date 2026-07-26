@@ -64,6 +64,7 @@ Not-yet-implemented items and known debt → `docs/tech-debt.md` (don't restate 
 - Validate against a live Turso database before trusting new tests here — see `docs/tech-debt.md` for why
 
 ## Domain Terms
+- Hrana - the protocol name for `/v2/pipeline`; Turso's own docs at `docs.turso.tech/sdk/http/reference` don't use this term (they say "SQL over HTTP") — it comes from [libSQL's own spec](https://github.com/tursodatabase/libsql/blob/main/docs/HTTP_V2_SPEC.md) ("Hrana over HTTP" / "Hrana 2 protocol"). Don't be confused if you can't find it on Turso's public docs.
 - Baton - server-side session/stream continuation token returned by each `/v2/pipeline` response
 - Pipeline - the `/v2/pipeline` HTTP endpoint (Hrana v2 transport)
 - Stmt / Stream - Hrana's statement and stream request/response concepts

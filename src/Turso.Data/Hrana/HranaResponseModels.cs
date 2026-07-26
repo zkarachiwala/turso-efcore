@@ -4,6 +4,8 @@ namespace Turso.Data.Hrana;
 
 // Wire model for the response side of Turso's /v2/pipeline endpoint (Hrana 2
 // semantics over HTTP). Reference: https://docs.turso.tech/sdk/http/reference
+// ("Hrana" isn't named there; see https://github.com/tursodatabase/libsql/blob/main/docs/HTTP_V2_SPEC.md
+// for where that name comes from)
 //
 // NOTE: written against the published spec, not yet verified against a live
 // server from this environment (no outbound network access to turso.io here).
