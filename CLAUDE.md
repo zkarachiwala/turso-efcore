@@ -23,6 +23,7 @@ Raw ADO.NET provider for Turso (libSQL) built directly against the Hrana v2 HTTP
 - `.gitattributes` - line-ending normalization (`eol=lf`)
 - `.github/workflows/build.yml` - CI: format check + build + test on push/PR
 - `LICENSE` - MIT
+- `CONTRIBUTING.md` - issue/milestone/label conventions for external contributors
 - `docs/architecture-decisions.md` - ADR log (the "why" behind design choices)
 - `docs/tech-debt.md` - known debt log
 - `roadmap.md` - milestone plan (goal: ship as a reusable NuGet package)
@@ -40,7 +41,7 @@ Raw ADO.NET provider for Turso (libSQL) built directly against the Hrana v2 HTTP
 - `TursoDataReader` is `public` (not `internal`) to match `SqliteDataReader`/`NpgsqlDataReader` convention, so callers can cast to it for provider-specific members
 - Decision rationale → `docs/architecture-decisions.md` (update when making a new architectural decision)
 - Known limitations/debt → `docs/tech-debt.md` (update when deliberately deferring something)
-- Milestone plan → `roadmap.md` (update when scope/sequencing changes)
+- Milestone plan → `roadmap.md` (update when scope/sequencing changes). Status markers: `✅ done` only when that milestone's own "Done when" criterion is actually met and verified (not just "code exists/compiles") — `🔶 in progress` for partial work, `⬜ not started` otherwise. Never upgrade a marker without checking the criterion first.
 
 ## Code Conventions
 
