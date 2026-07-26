@@ -38,6 +38,17 @@ parent tracking issue for the milestone and break the work into GitHub
 sub-issues under it. Give each sub-issue the same GitHub Milestone as its
 parent.
 
+Every checklist item is a flat sub-issue of the parent — including the
+first/simplest one (e.g. "verify basic connectivity"). Don't fold one task
+into the parent issue's own scope while the rest become sub-issues; that
+makes the parent both a wrapper and a task, and it can't close on its own
+criterion.
+
+Use GitHub's native sub-issue linking (`gh api .../issues/<parent>/sub_issues`),
+not a manual bullet list in the parent's body — GitHub already renders linked
+sub-issues with a progress bar. A hand-written list duplicates that and drifts
+out of sync as sub-issues are added, closed, or renamed.
+
 ## Pull requests
 
 - Reference the issue(s) it closes with `Closes #N` in the PR body.
