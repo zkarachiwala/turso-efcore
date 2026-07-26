@@ -9,7 +9,7 @@
 ## ADR-1: No third-party libSQL client dependency
 **Decision:** Build directly against the published Hrana v2 HTTP pipeline spec instead of using a community libSQL client.
 **Context:** No official Turso/libSQL client exists for .NET. Community options (`libsql-client-dotnet`, `Nelknet.LibSQL`, `bunny-libsql-client`) are small, single-maintainer, or explicitly WIP.
-**Consequences:** Full control over the wire protocol, but we own all HTTP/JSON serialization a client library would normally provide, and we're unverified against a live server (see `tech-debt.md`).
+**Consequences:** Full control over the wire protocol, but we own all HTTP/JSON serialization a client library would normally provide, and we're unverified against a live server ([Milestone 1 tracking issue #2](https://github.com/zkarachiwala/turso-efcore/issues/2)).
 
 ## ADR-2: HTTP pipeline transport only, no WebSocket
 **Decision:** Use Hrana's HTTP pipeline transport exclusively.
@@ -36,4 +36,5 @@ type, and be explicit about which convention you support," not "guess."
 **Consequences:** Columns storing dates as REAL or INTEGER will not be
 recognized as datetimes and will surface as their raw numeric type until
 explicitly supported. This is a deliberate scope boundary, not an oversight —
-see `docs/tech-debt.md`.
+tracked as [issue #7](https://github.com/zkarachiwala/turso-efcore/issues/7)
+under Milestone 1.
