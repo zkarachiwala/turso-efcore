@@ -1,6 +1,15 @@
 # Turso.Data — a raw ADO.NET provider for Turso (libSQL)
 
-This project implements .NET database connectivity to Turso directly against
+## Why
+
+Turso (libSQL) is a cheap way to get a cloud-hosted database wired into a
+.NET app, but there's no actively maintained way to actually connect to it
+from .NET. The closest attempt,
+[`BMDRM.LibSql.Core`](https://github.com/bmdrm/BMDRM.LibSql), hasn't seen a
+commit in over a year, so this project builds the connectivity directly
+rather than depending on it.
+
+This implements .NET database connectivity to Turso directly against
 the [Hrana v2 HTTP pipeline protocol](https://docs.turso.tech/sdk/http/reference),
 with **no dependency on any third-party libSQL client library** — see
 [`docs/architecture-decisions.md`](docs/architecture-decisions.md) for why.
@@ -8,7 +17,8 @@ with **no dependency on any third-party libSQL client library** — see
 Current status, milestone plan, and known limitations are tracked in
 [`roadmap.md`](roadmap.md) and [`docs/tech-debt.md`](docs/tech-debt.md) rather
 than duplicated here. Contributor/agent-facing guidance (build commands,
-architecture, conventions) is in [`CLAUDE.md`](CLAUDE.md).
+architecture, conventions) is in [`CLAUDE.md`](CLAUDE.md). Issue/PR
+conventions for contributors are in [`CONTRIBUTING.md`](CONTRIBUTING.md).
 
 ## Project layout
 

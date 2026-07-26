@@ -23,6 +23,7 @@ Raw ADO.NET provider for Turso (libSQL) built directly against the Hrana v2 HTTP
 - `.gitattributes` - line-ending normalization (`eol=lf`)
 - `.github/workflows/build.yml` - CI: format check + build + test on push/PR
 - `LICENSE` - MIT
+- `CONTRIBUTING.md` - issue/milestone/label conventions for external contributors
 - `docs/architecture-decisions.md` - ADR log (the "why" behind design choices)
 - `docs/tech-debt.md` - known debt log
 - `roadmap.md` - milestone plan (goal: ship as a reusable NuGet package)
