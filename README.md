@@ -8,7 +8,8 @@ with **no dependency on any third-party libSQL client library** — see
 Current status, milestone plan, and known limitations are tracked in
 [`roadmap.md`](roadmap.md) and [`docs/tech-debt.md`](docs/tech-debt.md) rather
 than duplicated here. Contributor/agent-facing guidance (build commands,
-architecture, conventions) is in [`CLAUDE.md`](CLAUDE.md).
+architecture, conventions) is in [`CLAUDE.md`](CLAUDE.md). Issue/PR
+conventions for contributors are in [`CONTRIBUTING.md`](CONTRIBUTING.md).
 
 ## Project layout
 
